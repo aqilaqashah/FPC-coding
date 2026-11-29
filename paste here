@@ -1,0 +1,37 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+
+
+//WEIGHTED ASSESEMENT
+{
+
+
+}
+
+
+//GPA CALCULATOR
+{
+
+
+}
+
+
+//ACADEMIC PERFOMANCE SUMMARY
+{
+
+
+}
+
+
+//CGPA PLANNER
+{
+
+
+}
+
+
+return 0;
+}
