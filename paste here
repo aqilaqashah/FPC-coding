@@ -14,10 +14,79 @@ int main() {
 
 //GPA CALCULATOR
 {
+    total_credit_hours = 0;
+    double total_grade_point = 0.0;
+    int counter = 1;
+    int quantity_subject;
+    int credit_hours;
+    double grade_point = 0.0;
+    double gpa;
+    string subject_name;
+    string grade;
+    bool valid_grade = true;
 
+    cout << "Enter quantity of subject: ";
+    cin >> quantity_subject;
 
-}
+    while (counter <= quantity_subject)
+    {
+        cout << "\nSubject " << counter << endl;
 
+        cout << "Enter subject name: ";
+        getline(cin >> ws, subject_name);
+
+        cout << "Enter credit hours(ex:1,2,3): ";
+        cin >> credit_hours;
+        cout << "Enter grade: ";
+        cin >> grade;
+        
+        valid_grade = true;
+   
+        if (grade == "A+" || grade == "a+" || grade == "A" || grade ==  "a") {
+            grade_point = 4.00;
+        } else if (grade == "A-" || grade ==  "a-") {
+            grade_point = 3.67;
+        } else if (grade == "B+" || grade == "b+") {
+            grade_point = 3.33;
+        } else if (grade == "B" || grade == "b") {
+            grade_point = 3.00;
+        } else if (grade == "B-" || grade == "b-") {
+            grade_point = 2.67;
+        } else if (grade == "C+" || grade == "c+") {
+            grade_point = 2.33;
+        } else if (grade == "C" || grade == "c") {
+            grade_point = 2.00;
+        } else if (grade == "C-" || grade == "c-") {
+            grade_point = 1.67;
+        } else if (grade == "D+" || grade == "d+") {
+            grade_point = 1.33;
+        } else if (grade == "D" || grade == "d") {
+            grade_point = 1.00;
+        } else if (grade == "D-" || grade == "d-") {
+            grade_point = 0.67;
+        } else if (grade == "E" || grade == "e") {
+            grade_point = 0.00;
+        } else {
+            cout << "Invalid grade. Please re-enter again this subject." << endl;
+            valid_grade = false;
+        }
+        if (valid_grade == true) {
+            total_grade_point = total_grade_point + (credit_hours * grade_point);
+            total_credit_hours = total_credit_hours + credit_hours;
+            counter = counter + 1;
+        }
+    }
+    cout << "\nResult" << endl;
+    if (total_credit_hours > 0) 
+    {
+        gpa = total_grade_point / total_credit_hours;
+        cout << "Total Credit Hours: " << total_credit_hours << endl; 
+        cout << "Total Grade Point: " << total_grade_point << endl;
+        cout << fixed << setprecision(3);
+        cout << "GPA: " << gpa << endl;
+    } else {
+        cout << "Unable to calculate GPA." << endl;
+    }
 
 //ACADEMIC PERFOMANCE SUMMARY
 {
